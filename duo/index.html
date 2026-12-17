@@ -211,6 +211,7 @@
         ).join('')
         $('hint').textContent = err || (s.mistakes ? 'Erreurs du duo · ' + s.mistakes : '')
       }
+      const pending = []
       async function request(path) {
         if (busy) return
         busy = true
@@ -250,10 +251,17 @@
           $('hint').textContent = err
         } finally {
           busy = false
+          if (err || !key || $('keys').hidden) pending.length = 0
+          else if (pending.length) press(pending.shift())
         }
       }
       function press(n) {
-        if (state && !$('keys').hidden) request('press/' + n + '/' + state.version)
+        if (!state || $('keys').hidden) return
+        if (busy) {
+          if (pending.length < 4) pending.push(n)
+          return
+        }
+        request('press/' + n + '/' + state.version)
       }
       names.forEach((v, n) => {
         let b = document.createElement('button')

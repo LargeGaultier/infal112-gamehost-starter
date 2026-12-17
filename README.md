@@ -53,7 +53,9 @@ Travaillez en binôme ou en trinôme avec **un seul dépôt pour l’équipe**. 
 | M02 | [Carnet de conception](projet/CONCEPTION.md) | Décrire vos échanges et dessiner la séquence d’une location. |
 | M03 et M04 | [Dossier de votre projet](projet/README.md) | Construire et lancer votre propre plateforme sous Docker Compose. |
 | M05 | [Fournisseur de salles Duo](docs/FOURNISSEUR.md) | Démarrer à la demande une vraie salle Docker et faire jouer deux personnes. |
-| Jours 2 et 3 | [Carnet d’expérience](projet/EXPERIENCE.md) | Partir des incidents communiqués en cours, formuler une hypothèse et la tester. |
+| Fin de M05 | [Laboratoire RabbitMQ](docs/RABBITMQ.md) | Publier un premier message et le retrouver après une interruption. |
+| Jour 2 | [Contrats de messages](docs/RABBITMQ.md#jour-2--appliquer-ce-principe-à-votre-saga) | Piloter la saga de location et sa compensation avec RabbitMQ. |
+| Jour 3 | [Carnet d’expérience](projet/EXPERIENCE.md) | Interrompre le broker, suivre une commande et démontrer la reprise. |
 
 ## Où travailler ?
 

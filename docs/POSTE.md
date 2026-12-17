@@ -8,6 +8,7 @@
 | Concevoir en M01 et M02 | La mission et de quoi dessiner. |
 | Développer en équipe | Git, un éditeur, Docker en mode Linux et Compose. Votre équipe choisit les langages. |
 | Utiliser l’agent fourni en M05 | Docker Desktop, Node.js 24 sur le poste et un terminal. |
+| Lancer le [laboratoire RabbitMQ](RABBITMQ.md) à la fin de M05 | Node.js 24, Docker Compose, ports locaux 5672 et 15672 libres. Prévoir le téléchargement initial de RabbitMQ et du client AMQP. |
 
 Le premier build nécessite l’accès à l’image `node:24-alpine`. Le jeu et la démo fonctionnent sans téléchargement de bibliothèques npm.
 
