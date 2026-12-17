@@ -25,7 +25,7 @@ docker compose config --quiet
 
 ## Situations courantes
 
-**Le terminal ne trouve pas le fichier Compose.** Placez-vous dans le dossier décompressé qui contient `README.md`, `compose.yaml` et `monolithe/`.
+**Le terminal ne trouve pas le fichier Compose.** Placez-vous dans le dossier cloné qui contient `README.md`, `compose.yaml` et `monolithe/`.
 
 **Le port 3200 est déjà pris.** Fermez l’ancienne démo ou choisissez un autre port. Exemple sous PowerShell pour utiliser [le port 3290](http://127.0.0.1:3290) avec Compose.
 

@@ -6,9 +6,22 @@ GameHost loue des salles privées de jeu. Aujourd’hui, un seul programme fait 
 
 **Commencez par jouer.** Ouvrez la démo, suivez le parcours de Sam et observez ce que la plateforme promet aux joueurs. Gardez le code fermé pendant ce premier essai.
 
+## Récupérer GameHost avec Git
+
+Pour découvrir le jeu sur votre poste, clonez le dépôt public une seule fois.
+
+```sh
+git clone https://github.com/LargeGaultier/infal112-gamehost-starter.git
+cd infal112-gamehost-starter
+```
+
+Si vous avez déjà cette copie du dépôt public, lancez `git pull --ff-only` depuis son dossier pour récupérer les nouveautés.
+
+**Pour développer en équipe**, une seule personne utilise [Use this template](https://github.com/LargeGaultier/infal112-gamehost-starter/generate) pour créer un dépôt de groupe et invite ses partenaires. Chacun clone alors l’adresse du **dépôt de l’équipe**. Dans cette copie, `git push` partage votre travail et `git pull --ff-only` récupère les changements de vos partenaires. Les évolutions du modèle original restent indépendantes.
+
 ## Lancer le monolithe en une commande
 
-Récupérez le ZIP et décompressez-le, ou créez une copie du modèle GitHub pour votre équipe. Ouvrez le dossier contenant ce fichier dans un terminal. Avec Docker Desktop démarré en mode Linux et Docker Compose installé, exécutez la commande suivante.
+Dans le dossier cloné, avec Docker Desktop démarré en mode Linux et Docker Compose installé, exécutez la commande suivante.
 
 ```sh
 docker compose up --build
@@ -50,7 +63,7 @@ Travaillez en binôme ou en trinôme avec **un seul dépôt pour l’équipe**. 
 - `infrastructure/` contient le fournisseur technique facultatif pour M05.
 - **`projet/` est votre espace de développement.** Votre équipe choisit les responsabilités, les noms, les langages, les interfaces et le stockage de ses services.
 
-Un seul membre crée le dépôt avec **Use this template** puis **Create a new repository**, et invite ses partenaires. Chacun clone cette même copie. Si vous travaillez avec le ZIP, une seule personne initialise le dépôt d’équipe. Conservez les fichiers de la démo pour pouvoir comparer les comportements.
+Conservez les fichiers de la démo pour pouvoir comparer les comportements.
 
 ## Arrêter et reprendre
 
