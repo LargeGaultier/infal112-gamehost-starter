@@ -18,13 +18,12 @@ function bloc(salle) {
   if (salle.lien) {
     infos.append(
       element('h2', 'Votre salle est prête'),
-      element('p', 'Ouvrez les deux liens sur ce poste, un par joueur.'),
+      element('p', 'Ouvrez un lien par joueur. Pour reprendre votre place, cliquez à nouveau sur votre lien.'),
     )
     for (let n = 1; n <= 2; n++) {
       const lien = element('a', 'Joueur ' + n + ' ↗', n === 1 ? 'fort' : 'simple')
-      lien.href = salle.lien + '#jouer'
-      lien.target = '_blank'
-      lien.rel = 'noopener'
+      lien.href = salle.lien + '?joueur=' + n
+      lien.target = 'relais-' + salle.id + '-' + n
       actions.append(lien)
     }
   } else

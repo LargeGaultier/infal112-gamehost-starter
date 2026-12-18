@@ -14,6 +14,35 @@ function essai(titre, fn) {
   })
 }
 essai('Relais · deux joueurs, cinq manches, refus du troisième joueur, arrêt', parcours)
+essai('Relais · place choisie, reprise dans un autre onglet et départ', async (url) => {
+  await appel(url, 'Sam', achat)
+  const { lien } = await disponible(url, 'Sam')
+  async function jeu(chemin, place, onglet, cle = '', statut = 200) {
+    const r = await fetch(url + lien + chemin, {
+      method: 'POST',
+      headers: { 'X-Duo': '1', 'X-Seat': place, 'X-Tab': onglet, 'X-Player': cle },
+    })
+    assert.equal(r.status, statut)
+    return r.json()
+  }
+  await jeu('join', '3', 'invalide', '', 400)
+  const deux = await jeu('join', '2', 'a')
+  assert.equal(deux.player, 1)
+  assert.equal(deux.count, 1)
+  await jeu('join', '2', 'autre-navigateur', '', 409)
+  const reprise = await jeu('join', '2', 'b', deux.key)
+  assert.equal(reprise.player, deux.player)
+  assert.equal(reprise.count, 1)
+  await jeu('leave', '2', 'a', deux.key, 409)
+  await jeu('join', '1', 'b', deux.key, 409)
+  const un = await jeu('join', '1', 'c')
+  assert.equal(un.player, 0)
+  assert.equal(un.count, 2)
+  assert.equal(un.room, reprise.room)
+  await jeu('leave', '2', 'b', reprise.key)
+  assert.equal((await jeu('join', '2', 'd')).player, 1)
+  assert.equal((await appel(url)).solde, 700)
+})
 essai('Solde insuffisant et commande invalide sans effet de bord', async (url) => {
   await appel(url, 'Alex', achat, 409)
   await appel(url, 'Sam', { ...achat, demande: '' }, 400)

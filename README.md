@@ -41,7 +41,9 @@ Si vous avez Node.js 24 et préférez démarrer sans Docker, utilisez `node mono
 4. **Rechargez la page.** Retrouvez le prix de la location, le solde de 700 et la place libre. Essayez le profil Alex. Que se passe-t-il avec 250 crédits ?
 5. **Nouvelle démo** ouvre une session avec les soldes de départ une fois toutes les salles fermées.
 
-Quitter la partie libère un siège dans le jeu. Fermer la location libère la salle sur la plateforme. Prenez un instant pour expliquer la différence.
+**Vous avez fermé un onglet ?** Dans le même navigateur, cliquez à nouveau sur le lien du joueur concerné. Vous reprenez votre place sans payer une nouvelle location. Si la place est occupée dans un autre navigateur, cliquez sur **Quitter** dans celui-ci ou attendez jusqu’à 30 secondes après sa fermeture.
+
+**Quitter** libère une place dans le jeu. **Fermer la salle** termine la location pour les deux joueurs. Prenez un instant pour expliquer la différence.
 
 ## Ensuite, à vous de concevoir
 

@@ -42,14 +42,31 @@ export function creerPartie(readyAt = Date.now()) {
     clean()
     let key = req.headers['x-player'],
       p = players.get(key)
-    if (path === '/join' && !p) {
-      if (players.size === 2)
-        return send(409, { message: 'Salle complète. Une place se libère après 30 s sans activité.' })
-      key = randomUUID()
-      p = { id: [...players.values()].some((q) => q.id === 0) ? 1 : 0 }
-      players.set(key, p)
+    const tab = req.headers['x-tab']
+    if (path === '/join') {
+      // Le jeu autonome peut encore attribuer la première place libre.
+      const seat = req.headers['x-seat']
+      if (seat !== undefined && seat !== '1' && seat !== '2')
+        return send(400, { message: 'Choisissez le joueur 1 ou 2.' })
+      if (p && seat && p.id !== Number(seat) - 1)
+        return send(409, { message: 'Cette connexion correspond à une autre place.' })
+      if (!p) {
+        const taken = (id) => [...players.values()].some((q) => q.id === id)
+        const id = seat ? Number(seat) - 1 : taken(0) ? 1 : 0
+        if (taken(id))
+          return send(409, {
+            message: seat ? 'La place du joueur ' + seat + ' est occupée.' : 'Salle complète.',
+          })
+        key = randomUUID()
+        p = { id }
+        players.set(key, p)
+      }
+      // Seul le dernier onglet ayant repris la place peut jouer ou la libérer.
+      p.tab = tab
     }
     if (!p) return send(401, { message: 'Connexion à renouveler' })
+    if (p.tab !== tab)
+      return send(409, { code: 'reprise', message: 'Place reprise dans un autre onglet' })
     p.last = Date.now()
     const keypress = path.match(/^\/press\/([0-3])\/(\d+)$/)
     if (

@@ -38,12 +38,39 @@ const assert = require('node:assert/strict')
     await voir(p, '#solde', '700')
     await capture(p, 'location')
     await p.reload()
-    const joueurs = []
-    for (let n = 0; n < 2; n++) {
-      const [page] = await Promise.all([p.waitForEvent('popup'), p.locator('#actives a').nth(n).click()])
-      await voir(page, '#who', 'Joueur ' + (n + 1))
-      joueurs.push(page)
+    const lien = (n) => p.getByRole('link', { name: 'Joueur ' + n + ' ↗' })
+    async function ouvrir(n) {
+      const [page] = await Promise.all([p.waitForEvent('popup'), lien(n).click()])
+      await voir(page, '#who', 'Joueur ' + n + ' sur 2')
+      assert.ok((await page.title()).includes('Joueur ' + n))
+      return page
     }
+    assert.notEqual(await lien(1).getAttribute('href'), await lien(2).getAttribute('href'))
+    const deux = await ouvrir(2)
+    await voir(deux, '#role', 'En attente')
+    const reprise = deux.waitForResponse((r) => r.url().endsWith('/join'))
+    await lien(2).click()
+    assert.equal((await (await reprise).json()).count, 1)
+    assert.equal(contexte.pages().length, 2)
+    const joueurs = [await ouvrir(1), deux]
+    await voir(deux, '#role', 'reproduire')
+    await Promise.all(joueurs.map((j) => j.reload()))
+    await voir(joueurs[0], '#role', 'dicter')
+    await voir(deux, '#role', 'reproduire')
+    await deux.close()
+    joueurs[1] = await ouvrir(2)
+    await voir(joueurs[1], '#role', 'reproduire')
+    // Un autre profil ne possède pas la clé de reprise du joueur 2.
+    const autre = await navigateur.newContext()
+    const visiteur = await autre.newPage()
+    await visiteur.goto(joueurs[1].url())
+    await voir(visiteur, '#role', 'place du joueur 2 est occupée')
+    await voir(visiteur, '#start', 'Réessayer')
+    await autre.close()
+    await joueurs[1].click('#exit')
+    await voir(joueurs[0], '#role', 'En attente')
+    await joueurs[1].click('#start')
+    await voir(p, '#solde', '700')
     for (let manche = 0; manche < 5; manche++) {
       const a = joueurs[manche % 2],
         b = joueurs[1 - (manche % 2)]
@@ -53,6 +80,11 @@ const assert = require('node:assert/strict')
       if (!manche) {
         await capture(a, 'directions')
         await capture(b, 'touches')
+      } else if (manche === 1) {
+        await a.reload()
+        await voir(a, '#role', 'dicter')
+        await voir(a, '#score', '1 / 5')
+        assert.deepEqual(await a.locator('#code span').allInnerTexts(), code)
       }
       for (const [i, touche] of code.entries()) {
         await b.locator('#keys button').nth(['↑', '→', '↓', '←'].indexOf(touche)).click()
@@ -87,7 +119,7 @@ const assert = require('node:assert/strict')
     await capture(p, 'petit')
     assert.deepEqual(erreurs, [])
     console.log(
-      'Chrome OK · location, deux fenêtres, cinq manches, trois profils, nouvelle démo et affichage mobile',
+      'Chrome OK · ordre inversé, double clic, actualisation, réouverture, départ, cinq manches, profils et mobile',
     )
   } finally {
     await navigateur?.close()
